@@ -52,7 +52,7 @@ Our investigation yields six primary findings: **(1)** Retaining missing `catego
 - **Data Quality:** Missing `category_code` (`32.21%`) holds **\$52.81M (10.45% GMV)** → retained as `'unknown'`. Raw monetary $|Z|>3$ (`skew=33.98`) would drop `20.54%` of GMV → stabilized via `log1p` (`skew=0.13`). First 100k chronological rows underestimate Oct cart rate by `-44.3%`. Weekly aggregation cuts revenue CV by `-72.5%` (`1.327 → 0.365`). Equal-width `pd.cut` collapses `99.99%` of buyers into Bin 1, whereas `pd.qcut` builds balanced 25% tiers. **4 PCA components capture 87.5%** of buyer variance.
 
 ### 2.2 Longitudinal Spend Regression (`table06`, `fig04`)
-Across **91,286 Oct→Nov repeat buyers** (VIF up to **288.57**):
+Across **91,286 Oct→Nov repeat buyers** (VIF up to **288.57**), linear spend models achieve **moderate out-of-sample explanatory power** ($R^2 = 0.2730$, consistent with zero-leakage individual retail forecasting across consecutive months):
 
 | Model | Best $\alpha$ | Test RMSE | Test $R^2$ | $\sum|\beta_j|$ | Zeroed Features |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -76,8 +76,8 @@ Trained strictly on pre-purchase October clicks (`80k` train / `20k` val) and ev
 Lift-filtered **FP-Growth** (`Lift >= 1.20` on 29,414 multi-category sessions): `cpu → motherboard` (**Lift = 84.93**, Conf `65.3%`), `subwoofer → car audio player` (**Lift = 19.16**, Conf `41.8%`), `hood → hob` (**Lift = 18.58**), `hob → oven` (**Lift = 17.35**, Conf `56.2%`), `ironing_board → iron` (**Lift = 12.60**, Conf `52.4%`).
 
 ### 2.5 Customer Segmentation (`table10`, `fig08`)
-- **K-Means ($k=4$, All 697,470 Buyers):** `VIP / High-Frequency` (**18.20% buyers → 56.38% GMV = \$284.79M**), `High-Ticket Focused` (`32.90% → 30.11%`), `Mid-Tier Recent` (`18.84% → 9.08%`), `Budget One-Off` (`30.06% → 4.43%`).
-- **DBSCAN ($\varepsilon=0.27$):** Separates **4.00%** extreme reseller accounts averaging **\$4,947.53** (**9.0×** the core shopper mean of **\$547.52**).
+- **K-Means ($k=4$, All 697,470 Buyers):** While Silhouette peaks at $k=2$ (`0.239`, coarse two-way split), we select $k=4$ (`Silhouette = 0.193`, SSE elbow) for four commercially distinct personas: `VIP / High-Frequency` (**18.20% buyers → 56.38% GMV = \$284.79M**), `High-Ticket Focused` (`32.90% → 30.11%`), `Mid-Tier Direct` (`18.84% → 9.08%`, purchasing directly in just `4.1` mean views), and `Budget One-Off` (`30.06% → 4.43%`).
+- **DBSCAN ($\varepsilon=0.27$, calibrated at the 94th percentile of 15-NN distances):** Isolates the sparsest **4.00%** outer-tail accounts averaging **\$4,947.53** (**9.0×** the core shopper mean of **\$547.52**).
 
 ### 2.6 Multivariate Anomaly Detection (`table11`, `fig09`)
 Parametric **Mahalanobis $D^2$** ($\chi^2_{df=5, 0.99} = 15.09$) and nonparametric **$k$-NN ($k=4$)** agree closely (**Spearman $\rho = 0.762$**) and flag **7 anomalous days**, led by **Nov 18** ($D^2 = 45.01$, post-sale cliff), **Nov 17** ($D^2 = 40.83$, **\$57.77M single-day peak**), **Nov 16** ($D^2 = 35.76$, launch), and **Nov 15** ($D^2 = 34.55$, **#1 in k-NN = 8.47**, **zero-purchase tracking outage**).
