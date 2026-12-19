@@ -1,10 +1,25 @@
-# Multi-Granularity Behavioral Data Mining on Large-Scale E-Commerce Clickstreams: A Methodologically Rigorous Empirical Study of the REES46 Dataset
+# Multi-Granularity Behavioral Analytics on Large-Scale E-Commerce Clickstreams: An Empirical Study of REES46 (Oct–Nov 2019)
 
-**Authors:** Zeiad Ali Aiedh Merei, Ayman Redwan Almtrei, Mohammed Rashad Abass, Azan Sami Haider Alaswadi, Mohammed Hamoud Zabara, Mohammed Abdulfatah Almekhlafi, and Akram Alnowirah  
-**Study Domain:** Applied Data Mining, E-Commerce Behavioral Analytics, and Predictive Modeling  
-**Methodological Framework:** Tan, Steinbach, Karpatne, & Kumar (2019), *Introduction to Data Mining* (2nd Edition)  
-**Primary Implementation:** [REES46_Data_Mining_Complete_Study.ipynb](../REES46_Data_Mining_Complete_Study.ipynb) (80 modular cells; 100% executed)  
-**Empirical Artifacts:** 17 publication-resolution figures (`outputs/figures/`) and 19 verified tables (`outputs/tables/`)
+### Research Team
+
+| # | Author |
+| :-: | :--- |
+| 1 | **Zeiad Ali Aiedh Merei** |
+| 2 | **Ayman Redwan Almtrei** |
+| 3 | **Mohammed Rashad Abass** |
+| 4 | **Azan Sami Haider Alaswadi** |
+| 5 | **Mohammed Hamoud Zabara** |
+| 6 | **Mohammed Abdulfatah Almekhlafi** |
+| 7 | **Akram Alnowirah** |
+
+### Study Profile
+
+| Attribute | Specification |
+| :--- | :--- |
+| **Domain** | Applied Data Mining, E-Commerce Behavioral Analytics, and Predictive Modeling |
+| **Dataset** | REES46 Multi-Category Store Logs (`2019-Oct.csv` & `2019-Nov.csv`, 109.95M events, 14.68 GB) |
+| **Executable Notebook** | [REES46_Data_Mining_Complete_Study.ipynb](../REES46_Data_Mining_Complete_Study.ipynb) (80 cells; 47/47 executed) |
+| **Empirical Artifacts** | 17 publication-resolution figures (`outputs/figures/`) and 19 verified tables (`outputs/tables/`) |
 
 ---
 

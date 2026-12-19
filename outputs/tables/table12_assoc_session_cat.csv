@@ -1,14 +1,14 @@
 rule,support,confidence,lift,conviction
-computers.components.motherboard -> computers.components.cpu,0.0047,0.615,84.9339,2.5789
 computers.components.cpu -> computers.components.motherboard,0.0047,0.6526,84.9339,2.8563
-auto.accessories.player -> electronics.audio.subwoofer,0.0084,0.3869,19.1585,1.5981
+computers.components.motherboard -> computers.components.cpu,0.0047,0.615,84.9339,2.5789
 electronics.audio.subwoofer -> auto.accessories.player,0.0084,0.4175,19.1585,1.6794
-appliances.kitchen.hood -> appliances.kitchen.hob,0.0052,0.3607,18.5785,1.5337
+auto.accessories.player -> electronics.audio.subwoofer,0.0084,0.3869,19.1585,1.5981
 appliances.kitchen.hob -> appliances.kitchen.hood,0.0052,0.2697,18.5785,1.3494
+appliances.kitchen.hood -> appliances.kitchen.hob,0.0052,0.3607,18.5785,1.5337
 appliances.kitchen.hob -> appliances.kitchen.oven,0.0109,0.5622,17.3512,2.21
 appliances.kitchen.oven -> appliances.kitchen.hob,0.0109,0.3368,17.3512,1.4786
-appliances.iron -> appliances.ironing_board,0.0061,0.1457,12.6016,1.157
 appliances.ironing_board -> appliances.iron,0.0061,0.5235,12.6016,2.0116
+appliances.iron -> appliances.ironing_board,0.0061,0.1457,12.6016,1.157
 appliances.kitchen.hood -> appliances.kitchen.oven,0.0042,0.2904,8.963,1.3636
 appliances.kitchen.oven -> appliances.kitchen.hood,0.0042,0.1301,8.963,1.1329
 apparel.shoes.keds -> apparel.shoes,0.0045,0.2467,8.6491,1.2896

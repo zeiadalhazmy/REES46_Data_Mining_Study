@@ -1,8 +1,8 @@
 rule,support,confidence,lift,conviction
-appliances.kitchen.oven -> appliances.kitchen.hob,0.0054,0.201,16.6964,1.2365
 appliances.kitchen.hob -> appliances.kitchen.oven,0.0054,0.4465,16.6964,1.7584
-auto.accessories.player -> electronics.audio.subwoofer,0.0067,0.2459,11.0414,1.2966
+appliances.kitchen.oven -> appliances.kitchen.hob,0.0054,0.201,16.6964,1.2365
 electronics.audio.subwoofer -> auto.accessories.player,0.0067,0.3016,11.0414,1.3928
+auto.accessories.player -> electronics.audio.subwoofer,0.0067,0.2459,11.0414,1.2966
 apparel.shoes -> apparel.shoes.keds,0.005,0.1131,5.2318,1.1031
 apparel.shoes.keds -> apparel.shoes,0.005,0.231,5.2318,1.243
 appliances.kitchen.washer -> appliances.kitchen.refrigerators,0.0158,0.1531,1.9963,1.0902
