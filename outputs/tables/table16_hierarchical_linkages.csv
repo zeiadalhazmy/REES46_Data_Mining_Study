@@ -1,0 +1,5 @@
+Linkage,Cophenetic_Corr,Silhouette_k4
+Single,0.742,0.2381
+Complete,0.4981,0.2164
+Average,0.8062,0.2871
+Ward,0.6288,0.2225

@@ -1,0 +1,8 @@
+data_raw/*
+!data_raw/.gitkeep
+!data_raw/PUT_2019-Oct.csv_HERE.txt
+data_processed/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/

@@ -1,0 +1,6 @@
+Trap,Finding_in_REES46,Safeguard
+1. Naive dropna() on Missing Categories,"32.2% of rows lack category_code, containing $52.81M in real purchases (10.5% GMV).",Encoded as explicit 'unknown' category rather than deleting.
+2. Chronological First-100k Sampling,First 100k rows distort true purchase and cart conversion rates.,Full 109.95M DuckDB audit + stratified reservoir sampling.
+3. Post-Purchase Label Leakage,Including post-purchase clicks artificially inflates session AUC.,SQL window functions truncate features strictly before first_purchase_ts.
+4. Accuracy Paradox & Oct->Nov Drift,5.58% base rate makes 94.4% Accuracy trivial; Nov carts surged +227%.,"Out-of-time Nov testing with ROC-AUC, PR-AUC, F1 & Browse-vs-Cart ablation."
+5. Popularity Bias & Unscaled Outliers,Smartphones = 66.3% GMV; raw Z-score deletes VIPs worth ~27% GMV.,Lift >= 1.20 filter for FP-Growth; log1p scaling + DBSCAN/Mahalanobis.

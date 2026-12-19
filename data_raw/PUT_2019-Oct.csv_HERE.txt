@@ -1,0 +1,1 @@
+Download 2019-Oct.csv from https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store and put the original file in this folder without editing it.

@@ -1,0 +1,8 @@
+rule,support,confidence,lift,conviction
+acer -> lenovo,0.0041,0.1458,5.916,1.1418
+lenovo -> acer,0.0041,0.1671,5.916,1.1667
+oppo -> huawei,0.0058,0.1412,1.8268,1.0744
+xiaomi -> huawei,0.0145,0.104,1.3459,1.0298
+huawei -> xiaomi,0.0145,0.1875,1.3459,1.0593
+samsung -> apple,0.1363,0.3349,1.2609,1.1042
+apple -> samsung,0.1363,0.5132,1.2609,1.2182
