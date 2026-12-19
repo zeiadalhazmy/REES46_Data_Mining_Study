@@ -54,7 +54,7 @@ A complete, leakage-free empirical data mining study across **100% of the Octobe
 
 ```text
 REES46_Data_Mining_Study/
-├── REES46_Data_Mining_Complete_Study.ipynb   # Complete Executable Research Paper (31 cells, 15/15 executed in 68s)
+├── REES46_Data_Mining_Complete_Study.ipynb   # Complete Executable Research Paper (59 cells: 25 MD + 34 short Code cells, 74s)
 ├── paper/
 │   ├── REES46_Research_Paper.md              # Standalone Academic Paper (English)
 │   └── Complete_Beginner_Guide_AR.md         # Step-by-Step Arabic Guide & Defense Q&A

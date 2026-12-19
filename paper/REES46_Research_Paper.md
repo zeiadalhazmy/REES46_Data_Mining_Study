@@ -18,7 +18,7 @@
 | :--- | :--- |
 | **Dataset** | REES46 Multi-Category E-Commerce Behavior Logs (`2019-Oct.csv` & `2019-Nov.csv`) |
 | **Scale** | **109,950,743** events \| **14.68 GB** raw CSV \| **23.02M** sessions \| **\$505.15M** GMV (61 days) |
-| **Executable Paper** | [REES46_Data_Mining_Complete_Study.ipynb](../REES46_Data_Mining_Complete_Study.ipynb) (31 cells; 15/15 executed in 68s) |
+| **Executable Paper** | [REES46_Data_Mining_Complete_Study.ipynb](../REES46_Data_Mining_Complete_Study.ipynb) (59 cells: 25 MD + 34 short Code cells; 100% executed) |
 | **Empirical Artifacts** | 9 publication-resolution figures (`outputs/figures/`) and 12 verified tables (`outputs/tables/`) |
 
 ---

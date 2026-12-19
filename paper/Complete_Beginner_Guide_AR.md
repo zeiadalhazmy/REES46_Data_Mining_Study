@@ -2,7 +2,7 @@
 
 **فريق البحث:** Zeiad Ali Aiedh Merei، Ayman Redwan Almtrei، Mohammed Rashad Abas، Azan Sami Haider، Mohammed Abdulnoor Almekhlafi، Mohammed Hamod Zabara، Akram Alnowirah
 
-> **فكرة هذا الدليل:** شرح واضح ومباشر من الصفر لكل قسم داخل [REES46_Data_Mining_Complete_Study.ipynb](../REES46_Data_Mining_Complete_Study.ipynb) (**31 خلية فقط — 15 خلية كود نظيفة تعمل كاملة في 68 ثانية**) يغطي **جميع الركائز السبع التي تناسب بيانات REES46** مع توضيح **لماذا اخترنا كل خوارزمية ولماذا استبعدنا البدائل غير المناسبة**.
+> **فكرة هذا الدليل:** شرح واضح ومباشر من الصفر لكل قسم داخل [REES46_Data_Mining_Complete_Study.ipynb](../REES46_Data_Mining_Complete_Study.ipynb) (**59 خلية مقسّمة بنظافة — 25 نص + 34 خلية كود قصيرة ومستقلة تعمل كاملة في 74 ثانية**) يغطي **جميع الركائز السبع التي تناسب بيانات REES46** مع توضيح **لماذا اخترنا كل خوارزمية ولماذا استبعدنا البدائل غير المناسبة**.
 
 ---
 
