@@ -1,0 +1,5 @@
+Check,Sample_Pct,Full_GMV_Impact,Decision
+Missing category_code,32.13,$52.81M (10.45% GMV),Keep as explicit 'unknown' (never dropna)
+Missing brand,13.96,Unbranded catalog orders,Keep as explicit 'unknown'
+Non-positive price (<= 0),0.26,$0.00 (0 purchases),Filter out (price > 0 only)
+Exact duplicate rows,0.0,Client double-fires,Mitigated via distinct session aggregations

@@ -1,0 +1,5 @@
+Risk,Finding_in_REES46,Safeguard_Applied
+Naive dropna() on missing categories,"32.21% of rows lack category_code, containing $52.81M in real purchases (10.45% GMV).",Encoded as explicit 'unknown' category rather than deleting.
+Chronological first-100k slicing,First 100k rows underestimate true October cart rate by -44.3%.,Full 109.95M DuckDB audit + stratified reservoir sampling.
+Post-purchase label leakage,Including post-purchase clicks inflates conversion AUC artificially.,SQL window truncation strictly prior to first_purchase_ts.
+Accuracy paradox under class imbalance,5.58% Nov buy rate makes 94.42% Accuracy trivial for a dummy classifier.,"Evaluated out-of-time (Oct -> Nov) using ROC-AUC, PR-AUC & F1."
