@@ -1,12 +1,12 @@
-# E-Commerce Session Purchase Prediction Using REES46
+# REES46 Multi-Granularity E-Commerce Behavioral Data Mining Study
 
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![DuckDB](https://img.shields.io/badge/DuckDB-Out--of--Core%20ETL-FFF000?logo=duckdb&logoColor=black)](https://duckdb.org/)
-[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-Classification-F7931E?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
-[![Dataset](https://img.shields.io/badge/REES46-109.95M%20Events%20%7C%2014.68%20GB-2E86AB)](#dataset--pipeline)
-[![Runtime](https://img.shields.io/badge/Full%20Notebook-22s%20Execution-28A745)](#repository-structure)
+[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-ML%20Pipeline-F7931E?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
+[![Dataset](https://img.shields.io/badge/REES46-109.95M%20Events%20%7C%2014.68%20GB-2E86AB)](#repository-structure)
+[![Runtime](https://img.shields.io/badge/Full%20Notebook-68s%20Execution-28A745)](#quick-reproduction)
 
-A focused, leakage-free **Binary Classification** study predicting real-time e-commerce session purchase conversion across **100% of the October–November 2019 REES46 clickstream dataset** (**109,950,743 events**, **23.02M sessions**, **\$505.15M GMV**).
+A complete, leakage-free empirical data mining study across **100% of the October–November 2019 REES46 multi-category e-commerce clickstream dataset** (**109,950,743 events**, **23.02M sessions**, **\$505.15M GMV**)—covering all seven analytical pillars strictly with the best-fit, non-redundant algorithms for this dataset.
 
 ---
 
@@ -24,27 +24,29 @@ A focused, leakage-free **Binary Classification** study predicting real-time e-c
 
 ---
 
-## Out-of-Time Classification Results (80k Oct Train → 100k Nov Test)
+## Empirical Highlights (Best-Fit Method Per Pillar)
 
-| Model | Oct-Val ROC-AUC | **Nov-Test ROC-AUC** | Oct-Val PR-AUC | **Nov-Test PR-AUC** | **Nov-Test F1** | Precision | Recall |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Random Forest (150 Trees, d=14)** | **0.7887** | **0.9032** | **0.4165** | **0.5037** | **0.5491** | **0.4434** | 0.7210 |
-| **Decision Tree (Entropy, d=6)** | 0.7755 | 0.8948 | 0.3853 | 0.4725 | 0.5275 | 0.3909 | **0.8110** |
-| **Logistic Regression (C=10.0)** | 0.7777 | 0.8887 | 0.3705 | 0.4325 | 0.5218 | 0.3865 | 0.8028 |
-
-- **Zero Leakage:** All 17 features are computed strictly prior to `first_purchase_ts`, with scaling and F1 thresholds fitted on October only.
-- **Data Quality Integrity:** Encoding missing `category_code` (`32.21%`) as `'unknown'` preserves **\$52.81M (10.45% of store GMV)** that naive `dropna()` would destroy.
-- **Early-Stage Signal:** Browse-only features (no cart events) still achieve **0.7775 Nov ROC-AUC** (`0.3330` PR-AUC, 6.0× random baseline), while cart signals lift Nov PR-AUC by **+51.5%**.
+| Pillar | Best-Fit Methods | Key Verified Result |
+| :--- | :--- | :--- |
+| **Exploration & Quality** | DuckDB full audit, `'unknown'` encoding, `log1p`, Aggregation, `qcut`, **PCA** | Preserves **\$52.81M (10.45% GMV)** in uncategorized orders; smartphones = **66.3% GMV**; 4 PCs = **87.5%** buyer variance. |
+| **Spend Forecasting (Regression)** | VIF + **OLS, RidgeCV, LassoCV** (91,286 repeat buyers, Oct→Nov) | Full-cohort **$R^2 = 0.2730$** (`RMSE = 1.2389`); under **VIF = 288.57** ($n=400$), `RidgeCV` shrinks weights **-82.2%** and `LassoCV` prunes **11/16** predictors. |
+| **Session Conversion (Classification)** | **Logistic Regression, Decision Tree, Random Forest** (Oct → Nov) | **Random Forest** achieves **ROC-AUC = 0.9032**, **PR-AUC = 0.5037** (`9.0×` baseline), **F1 = 0.5491**; browse-only achieves **0.7775 ROC-AUC**. |
+| **Market Basket (Association)** | **FP-Growth** (`Lift >= 1.20`, 29.4k multi-cat sessions) | `cpu → motherboard` (**Lift = 84.93**, Conf `65.3%`), `subwoofer → car player` (**Lift = 19.16**), kitchen triad `hood/hob/oven` (**Lift = 17.35–18.58**). |
+| **Customer Segmentation (Clustering)** | **K-Means** (697k buyers) + **DBSCAN** | **18.20% VIP buyers generate 56.38% of GMV (\$284.79M)**; DBSCAN isolates **4.00%** reseller accounts spending **9.0×** normal (**\$4,947.53 vs. \$547.52**). |
+| **Anomaly Detection** | **Mahalanobis $D^2$** ($\chi^2$) + **$k$-NN ($k=4$)** (61 daily KPIs) | **Spearman $\rho = 0.762$**; jointly detects **Nov 17 mega-sale (\$57.77M/day)** and **Nov 15 zero-purchase outage (`0` buys despite 5.74M views)**. |
 
 ---
 
 ## Visual Highlights
 
-### Out-of-Time ROC, Precision-Recall & Confusion Matrix
-![ROC, PR Curves and Confusion Matrix](outputs/figures/fig04_roc_pr_and_confusion_matrix.png)
+### Out-of-Time Session Conversion Benchmark (Oct Train → Nov Test)
+![Classification Curves](outputs/figures/fig05_classification_curves.png)
 
-### Top Conversion Drivers & Browse-Only vs. Cart Ablation
-![Feature Importance and Ablation](outputs/figures/fig05_feature_importance_and_ablation.png)
+### Customer Segmentation (K-Means Personas + DBSCAN Outliers)
+![Customer Clustering](outputs/figures/fig08_customer_clustering.png)
+
+### Daily Multivariate Anomaly Detection (Nov 15 Outage & Nov 17 Mega-Sale)
+![Daily Anomalies](outputs/figures/fig09_daily_anomalies.png)
 
 ---
 
@@ -52,13 +54,13 @@ A focused, leakage-free **Binary Classification** study predicting real-time e-c
 
 ```text
 REES46_Data_Mining_Study/
-├── REES46_Data_Mining_Complete_Study.ipynb   # Concise Executable Research Paper (27 cells, 13/13 executed in 22s)
+├── REES46_Data_Mining_Complete_Study.ipynb   # Complete Executable Research Paper (31 cells, 15/15 executed in 68s)
 ├── paper/
 │   ├── REES46_Research_Paper.md              # Standalone Academic Paper (English)
 │   └── Complete_Beginner_Guide_AR.md         # Step-by-Step Arabic Guide & Defense Q&A
 ├── outputs/
-│   ├── figures/                              # 5 crisp 300-DPI PNG charts (fig01–fig05)
-│   └── tables/                               # 7 verified CSV result tables (table01–table07)
+│   ├── figures/                              # 9 crisp 300-DPI PNG charts (fig01–fig09)
+│   └── tables/                               # 12 verified CSV result tables (table01–table12)
 ├── data_raw/
 │   └── PUT_2019-Oct.csv_HERE.txt             # Raw CSV placement guide (raw 14.68 GB excluded from Git)
 ├── requirements.txt
@@ -69,7 +71,7 @@ REES46_Data_Mining_Study/
 
 ```powershell
 # 1. Place untouched 2019-Oct.csv and 2019-Nov.csv inside data_raw/
-# 2. Create and activate environment
+# 2. Create and activate virtual environment
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -80,4 +82,6 @@ pip install -r requirements.txt
 ## References
 1. Tan, P.-N., Steinbach, M., Karpatne, A., & Kumar, V. (2019). *Introduction to Data Mining* (2nd ed.). Pearson Education.
 2. Kechinov, M. (2019). *eCommerce behavior data from multi-category store* [Dataset]. REES46 / [Kaggle](https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store).
-3. Breiman, L. (2001). Random Forests. *Machine Learning*, 45(1), 5–32.
+3. Han, J., Pei, J., & Yin, Y. (2000). Mining Frequent Patterns without Candidate Generation. *ACM SIGMOD*.
+4. Ester, M., Kriegel, H.-P., Sander, J., & Xu, X. (1996). DBSCAN. *KDD-96*.
+5. Breiman, L. (2001). Random Forests. *Machine Learning*, 45(1), 5–32.

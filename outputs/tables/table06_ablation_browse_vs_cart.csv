@@ -1,3 +1,0 @@
-Feature_Set,OctVal_ROC_AUC,NovTest_ROC_AUC,OctVal_PR_AUC,NovTest_PR_AUC
-Browse-Only (No Cart),0.7228,0.7775,0.2907,0.333
-Full Pre-Purchase (+Cart),0.7885,0.9031,0.417,0.5045

@@ -1,0 +1,7 @@
+Model,Best_Alpha,Train_RMSE,Test_RMSE,Test_R2,Sum_Abs_Weights,Zeroed_Features
+OLS (Full n=73k),0.0,1.2539,1.239,0.2729,4.471,0
+RidgeCV (Full n=73k),0.452,1.2539,1.239,0.2729,4.461,0
+LassoCV (Full n=73k),0.0001,1.2539,1.2389,0.273,4.307,0
+OLS (Small-Segment n=400),0.0,1.25,1.2641,0.2431,7.255,0
+RidgeCV (Small-Segment n=400),137.3824,1.2693,1.2559,0.253,1.289,0
+LassoCV (Small-Segment n=400),0.0788,1.2828,1.2595,0.2486,0.779,11

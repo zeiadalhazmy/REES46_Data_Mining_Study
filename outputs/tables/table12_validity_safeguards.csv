@@ -1,0 +1,6 @@
+Trap_Avoided,Evidence_in_REES46,Mitigation
+1. Naive dropna() on missing categories,32.21% missing category_code holds $52.81M GMV (10.45%).,Retained as explicit 'unknown'.
+2. Chronological first-100k slice,Underestimates October cart rate by -44.3%.,100% DuckDB audit + stratified reservoir sampling.
+3. Post-purchase label leakage,Post-buy clicks inflate naive session conversion AUC.,SQL truncation strictly before first_purchase_ts.
+4. Accuracy paradox (5.58% base rate),Dummy classifier gets 94.42% Accuracy.,"Out-of-time evaluation via ROC-AUC, PR-AUC & F1."
+5. Smartphone popularity bias & raw Z-score,Smartphones = 66.3% GMV; raw |Z|>3 drops 20.5% GMV.,Lift >= 1.20 in FP-Growth; log1p + DBSCAN.

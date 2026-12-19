@@ -1,4 +1,0 @@
-Model,OctVal_ROC_AUC,NovTest_ROC_AUC,OctVal_PR_AUC,NovTest_PR_AUC,NovTest_F1,NovTest_Precision,NovTest_Recall,NovTest_Accuracy,Val_Threshold
-"Random Forest (150 Trees, d=14)",0.7887,0.9032,0.4165,0.5037,0.5491,0.4434,0.721,0.9339,0.304
-"Decision Tree (Entropy, d=6)",0.7755,0.8948,0.3853,0.4725,0.5275,0.3909,0.811,0.919,0.192
-Logistic Regression (C=10.0),0.7777,0.8887,0.3705,0.4325,0.5218,0.3865,0.8028,0.9179,0.252

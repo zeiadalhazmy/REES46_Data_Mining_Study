@@ -1,0 +1,4 @@
+Source,Mean_Price,Purchase_Pct,Cart_Pct
+Full Oct (42.45M),290.32,1.75,2.183
+First 100k Rows (Biased),286.83,1.655,1.215
+Random Sample (Unbiased),289.05,1.71,2.218
