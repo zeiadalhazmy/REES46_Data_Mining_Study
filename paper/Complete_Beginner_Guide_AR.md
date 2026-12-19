@@ -1,5 +1,7 @@
 # الدليل التأسيسي الشامل بالعربية (من الصفر إلى الاحتراف): شرح كل خطوة، مفهوم، دالة، خوارزمية، ورسمة في دراسة REES46
 
+**فريق البحث:** Zeiad Ali Aiedh Merei، Ayman Redwan Almtrei، Mohammed Rashad Abass، Azan Sami Haider Alaswadi، Mohammed Hamoud Zabara، Mohammed Abdulfatah Almekhlafi، Akram Alnowirah
+
 > **كيف تستخدم هذا الدليل؟**  
 > صُمّم هذا الملف لك كأنك تقرأ في علم تنقيب البيانات (Data Mining) **لأول مرة في حياتك**.  
 > ستجد فيه شرحاً تفصيلياً لكل شيء داخل ملف الدراسة الموحّد [REES46_Data_Mining_Complete_Study.ipynb](../REES46_Data_Mining_Complete_Study.ipynb) — **بلا أي تعقيد، وبلا افتراض معرفة مسبقة** — بحيث يجيب عن 5 أسئلة عند كل خطوة:

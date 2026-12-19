@@ -1,5 +1,7 @@
 # الدليل المنهجي الشامل بالعربية: لماذا اخترنا كل خطوة وخوارزمية في دراسة REES46؟
 
+**فريق البحث:** Zeiad Ali Aiedh Merei، Ayman Redwan Almtrei، Mohammed Rashad Abass، Azan Sami Haider Alaswadi، Mohammed Hamoud Zabara، Mohammed Abdulfatah Almekhlafi، Akram Alnowirah
+
 هذا الدليل مرافق مباشرةً لكل من:
 - الملف البرمجي الموحّد والمنفّذ بالكامل: [REES46_Data_Mining_Complete_Study.ipynb](../REES46_Data_Mining_Complete_Study.ipynb)
 - الورقة البحثية الأكاديمية بالإنجليزية: [REES46_Research_Paper.md](./REES46_Research_Paper.md)

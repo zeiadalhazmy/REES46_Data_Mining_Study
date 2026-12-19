@@ -1,8 +1,9 @@
 # Multi-Granularity Behavioral Data Mining on Large-Scale E-Commerce Clickstreams: A Methodologically Rigorous Empirical Study of the REES46 Dataset
 
-**Study Domain:** Applied Data Mining, E-Commerce Behavioral Analytics, and Predictive Modeling 
-**Methodological Framework:** Tan, Steinbach, Karpatne, & Kumar, *Introduction to Data Mining* (2nd Edition, Chapters 1–10) 
-**Primary Implementation:** [REES46_Data_Mining_Complete_Study.ipynb](../REES46_Data_Mining_Complete_Study.ipynb) (79 modular cells; 100% reproducible) 
+**Authors:** Zeiad Ali Aiedh Merei, Ayman Redwan Almtrei, Mohammed Rashad Abass, Azan Sami Haider Alaswadi, Mohammed Hamoud Zabara, Mohammed Abdulfatah Almekhlafi, and Akram Alnowirah  
+**Study Domain:** Applied Data Mining, E-Commerce Behavioral Analytics, and Predictive Modeling  
+**Methodological Framework:** Tan, Steinbach, Karpatne, & Kumar (2019), *Introduction to Data Mining* (2nd Edition)  
+**Primary Implementation:** [REES46_Data_Mining_Complete_Study.ipynb](../REES46_Data_Mining_Complete_Study.ipynb) (80 modular cells; 100% executed)  
 **Empirical Artifacts:** 17 publication-resolution figures (`outputs/figures/`) and 19 verified tables (`outputs/tables/`)
 
 ---
