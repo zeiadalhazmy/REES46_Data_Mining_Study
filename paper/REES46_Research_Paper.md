@@ -1,4 +1,4 @@
-# Multi-Granularity Behavioral Data Mining on Large-Scale E-Commerce Clickstreams: An Empirical Study of REES46 (Oct–Nov 2019)
+# REES46 E-Commerce Clickstream Data Mining Study (Oct–Nov 2019)
 
 ### Research Team
 
@@ -17,81 +17,72 @@
 | Attribute | Specification |
 | :--- | :--- |
 | **Dataset** | REES46 Multi-Category E-Commerce Behavior Logs (`2019-Oct.csv` & `2019-Nov.csv`) |
-| **Scale** | **109,950,743** events \| **14.68 GB** raw CSV \| **23.02M** sessions \| **\$505.15M** GMV (61 days) |
-| **Executable Paper** | [REES46_Data_Mining_Complete_Study.ipynb](../REES46_Data_Mining_Complete_Study.ipynb) (59 cells: 25 MD + 34 short Code cells; 100% executed) |
-| **Empirical Artifacts** | 9 publication-resolution figures (`outputs/figures/`) and 12 verified tables (`outputs/tables/`) |
+| **Scale** | **109,950,743** events \| ~14.68 GB raw CSV \| **23.02M** sessions \| **61 days** |
+| **Executable Study** | [REES46_Data_Mining_Complete_Study.ipynb](../REES46_Data_Mining_Complete_Study.ipynb) (55 cells: 14 MD + 41 short Code cells; 100% executed with zero warnings) |
+| **Figures** | 7 charts saved directly by the notebook (`outputs/figures/fig01`–`fig07`) |
 
 ---
 
 ## Abstract
 
-We conduct a complete, leakage-free data mining study across **100% of the October–November 2019 REES46 multi-category e-commerce clickstream dataset** (**109,950,743 events**, **23.02M sessions**, **\$505.15M GMV**). Rather than applying redundant or ill-fitting algorithms indiscriminately to raw click rows, we engineer aligned out-of-core Parquet views via DuckDB and pair each analytical pillar exclusively with the methods that match its empirical and computational structure.
+We conduct an empirical, leakage-free data mining study across **109,950,743 clickstream events** from the October–November 2019 REES46 e-commerce dataset using a single self-contained, lab-style Jupyter Notebook backed by DuckDB Parquet caching (`oct.parquet` and `nov.parquet`). Each analytical stage is aligned to its natural unit of analysis (`Event`, `Category`, `Session`, `Customer`, or `Day`), benchmarked against explicit simple baselines (`DummyRegressor`, `DummyClassifier`), and reported with strict terminological discipline.
 
-Our investigation yields six primary findings: **(1)** Retaining missing `category_code` records (`32.21%`) as `'unknown'` preserves **407,643 valid orders worth \$52.81M (10.45% of GMV)**, temporal aggregation reduces revenue CV by **-72.5%**, and 4 PCA components capture **87.5%** of buyer variance. **(2)** Longitudinal spend forecasting across **91,286 Oct→Nov repeat buyers** achieves **$R^2 = 0.2730$** (`RMSE = 1.2389`), while under severe multicollinearity (**VIF up to 288.57**) and small-segment stress ($n=400$), `RidgeCV` cuts $L_1$ weight norms by **-82.2%** and `LassoCV` eliminates **11/16** redundant predictors. **(3)** Strictly pre-purchase session conversion prediction trained on October and tested out-of-time on November reaches **ROC-AUC = 0.9032**, **PR-AUC = 0.5037**, and **F1 = 0.5491** with **Random Forest**, outperforming tuned **Decision Tree** (`0.8948`) and **Logistic Regression** (`0.8887`), while browse-only clicks retain **0.7775 ROC-AUC**. **(4)** Lift-filtered **FP-Growth** (`Lift >= 1.20`) uncovers genuine checkout bundles free of smartphone dominance (`66.3%` GMV), led by `cpu → motherboard` (**Lift = 84.93**, Conf `65.3%`), `subwoofer → car audio player` (**Lift = 19.16**), and kitchen appliances `hood / hob / oven` (**Lift = 17.35–18.58**). **(5)** **K-Means** across all **697,470 buyers** shows **18.20% VIP buyers generate 56.38% of GMV (\$284.79M)**, while **DBSCAN** isolates **4.00%** extreme reseller accounts spending **9.0×** the core mean (**\$4,947.53 vs. \$547.52**). **(6)** Parametric **Mahalanobis $D^2$** and nonparametric **$k$-NN ($k=4$)** (**Spearman $\rho = 0.762$**) jointly detect both the **November 17 mega-sale (\$57.77M single-day GMV)** and a **November 15 purchase-tracking outage (`0` logged buys despite 5.74M views and 483k carts)**.
+Key verified findings: **(1)** Retaining missing `category_code` values (`32.34%`) as `'unknown'` preserves **407,643 purchase events worth \$52.81M (`10.45%` of total recorded purchase-event value)**, while keeping `256,761` `price <= 0` `view`/`cart` events preserves unbiased behavioral counts. **(2)** Unbiased spend regression across **all 347,118 October buyers** (including the `73.7%` with `\$0` in November) beats both baselines on squared log error (`RMSE(log1p): 2.6944 [Train Mean] / 3.1099 [Train Median] → 2.5139`, `R²(log1p) = 0.1295`), whereas back-transformed `expm1` predictions (shifted conditional geometric mean) improve raw dollar MAE by only `\$1.73` (`0.64%`) over the train-only Median baseline (`\$271.03 → \$269.30`); on `277.7k` training rows, `OLS`, `RidgeCV`, and `LassoCV` converge despite severe multicollinearity (`VIF = 346.98`). **(3)** Early-session classification over an identical **first-3-non-purchase-events** window (excluding `3,821` month-boundary sessions and any purchase at `<= ts3`, tested out-of-time on `100k` November sessions at a `7.11%` buy rate) achieves **`Nov ROC-AUC = 0.7166`** and **`PR-AUC = 0.2378`** (`3.34×` baseline `0.0711`, `F1 = 0.3326`) with **Random Forest**, closely matched on F1 by **Logistic Regression** (`ROC = 0.7102`, `F1 = 0.3341`) and **Decision Tree (`d=8`)** (`ROC = 0.7116`, `F1 = 0.3332`). **(4)** Lift-filtered **FP-Growth** (`Lift >= 1.20`) on **`29,414` multi-category purchase sessions** (**`2.10%`** of all `1,402,758` purchasing sessions) uncovers genuine in-session complements (`cpu ↔ motherboard` Lift `84.93`, `subwoofer ↔ auto player` Lift `19.16`, `hood / hob / oven` Lift `17.35–18.58`). **(5)** **K-Means (`k=4`)** across all **697,470 buyers** (after `log1p` and `StandardScaler`) shows `C4: Very High Value / Repeat` (`14.35%` of buyers) accounts for **`57.63%`** of recorded purchase-event value (`mean = \$2,909.43`), visualized approximately via 2D **PCA** (`71.4%` variance). **(6)** Parametric **Mahalanobis $D^2$** ($\chi^2_{df=5, 0.99} = 15.09$) and nonparametric **$k$-NN ($k=4$)** agree strongly (**Spearman $\rho = 0.764$**) and flag **7 days**, led by `Nov 15–18` (`2019-11-15` zero logged purchases despite `5.74M` views & `483K` carts; `2019-11-17` `\$57.77M` peak; `Nov 18` lag-1 drop) for engineering and business review.
 
 ---
 
-## 1. Method Selection Rationale (Granularity-Task Alignment)
+## 1. Method Selection & Excluded Techniques
 
-| Pillar | Analytical Unit | Methods Selected (Best Fit) | Deliberately Excluded & Why |
+| Stage | Unit of Analysis | Methods Applied | Excluded & Why |
 | :--- | :--- | :--- | :--- |
-| **Exploration** | 109.95M events + 200k sample + 697k buyers | Population audit, Funnel, Log-price, Pareto GMV, RFM Correlation | Numeric stats on nominal IDs |
-| **Preprocessing & PCA** | Events + Hourly/Daily + 697k buyers | `'unknown'` encoding, `price>0`, `log1p` Z-score, Aggregation, Sampling check, `qcut`, **PCA** | `dropna()` (destroys \$52.81M GMV); raw-dollar outlier drop |
-| **Regression** | 91,286 Oct→Nov repeat buyers | VIF + **OLS**, **RidgeCV ($L_2$)**, **LassoCV ($L_1$)** | Predicting catalog `price` from raw rows |
-| **Classification** | 200k stratified sessions (Oct → Nov) | **Logistic Regression**, **Decision Tree**, **Random Forest** + Ablation | $O(N^2)$ RBF-SVM & redundant classifiers |
-| **Association** | 29,414 multi-category sessions | **FP-Growth** (`Lift >= 1.20`) | Apriori (memory blow-up); raw Confidence |
-| **Clustering** | 697,470 buyers (RFM-B) | **K-Means** (personas) + **DBSCAN** (outlier/reseller isolation) | Hierarchical & Spectral on 697k buyers ($O(N^2)$) |
-| **Anomaly Detection** | 61 daily retail KPI vectors | **Mahalanobis $D^2$** ($\chi^2$) + **$k$-NN ($k=4$)** | Raw `pct_change()` (breaks on `Nov 15` zero outage) |
+| **Reading & EDA** | Event / Category / Buyer | DuckDB Parquet cache, `200k` sample, `describe`, `hist`, `boxplot`, `corr` | Numeric stats on nominal IDs (`user_id`, `product_id`, `category_id`) |
+| **Quality & Preprocessing** | Event / Buyer / Time Period | `'unknown'` encoding, price-only `price > 0`, `log1p`, Temporal Aggregation, Sampling check | `dropna()` (loses \$52.81M); raw `|Z|>3` deletion (loses 20.54%); standalone `Discretization` (unused by models) |
+| **Regression** | Customer (All `347,118` Oct buyers) | `DummyRegressor`, `OLS`, `VIF`, `RidgeCV`, `LassoCV` | Filtering to future Nov repeat buyers (selection bias); artificial small-sample sub-slicing |
+| **Classification** | Session (First 3 non-purchase events) | `crosstab`, `DummyClassifier`, `LogisticRegression`, `DecisionTree`, `RandomForest` | Asymmetric truncation windows (leakage); $O(N^2)$ RBF-SVM & redundant classifiers |
+| **Association** | Multi-Category Purchase Session (`29,414`) | `FP-Growth` (`Lift >= 1.20`) | `Apriori` (memory cost); raw `Confidence` (smartphone bias) |
+| **Clustering** | Customer (`697,470` buyers) | `StandardScaler`, `K-Means` (`k=4`), 2D `PCA` (visual only) | `Hierarchical`/`Spectral` ($O(N^2)$); `DBSCAN` (redundant outlier check) |
+| **Anomaly Detection** | Day (`61` days) | `Mahalanobis D²` ($\chi^2$) + `k-NN` (`k=4`) on `log1p` diffs | Raw `pct_change()` (breaks on `2019-11-15` zero purchases) |
 
 ---
 
-## 2. Empirical Results Summary
+## 2. Verified Empirical Results
 
-### 2.1 Exploration, Data Quality & PCA (`table01`–`table05`, `fig01`–`fig03`)
-- **Full Audit:** `42.45M` events (`$229.96M` GMV) in October vs. `67.50M` events (`$275.19M` GMV, `+59.0%` traffic, **`+226.9%` cart surge**) in November. `electronics.smartphone` generates **66.3% (\$334.87M)** of total GMV.
-- **Data Quality:** Missing `category_code` (`32.21%`) holds **\$52.81M (10.45% GMV)** → retained as `'unknown'`. Raw monetary $|Z|>3$ (`skew=33.98`) would drop `20.54%` of GMV → stabilized via `log1p` (`skew=0.13`). First 100k chronological rows underestimate Oct cart rate by `-44.3%`. Weekly aggregation cuts revenue CV by `-72.5%` (`1.327 → 0.365`). Equal-width `pd.cut` collapses `99.99%` of buyers into Bin 1, whereas `pd.qcut` builds balanced 25% tiers. **4 PCA components capture 87.5%** of buyer variance.
+### 2.1 Exploration & Data Quality
+- **Population Audit:** `42,448,764` events (`\$229.96M` purchase-event value) in October vs. `67,501,979` events (`\$275.19M` purchase-event value) in November; `view → cart` jumped from `2.27%` to `4.77%`, while `view → purchase` shifted from `1.82%` to `1.44%`. `electronics.smartphone` leads known categories (`\$334.87M`).
+- **Quality Checks:** Missing `category_code` (`32.34%` sample) holds `407,643` purchase events (`\$52.81M` = `10.45%`) → retained as `'unknown'`. Non-positive prices (`256,761` rows: `252,203` views + `4,558` carts, `0` purchases) are excluded **only** from price calculations, not from event counts. Raw buyer `|Z|>3` (`0.96%` of buyers) holds `20.54%` of purchase-event value → stabilized via `log1p` (`skew: 33.98 → 0.13`). Weekly aggregation cuts CV `-72.5%` (`1.327 → 0.365`). First-100k chronological slicing underestimates October cart rate (`1.21%` vs. `2.18%`).
 
-### 2.2 Longitudinal Spend Regression (`table06`, `fig04`)
-Across **91,286 Oct→Nov repeat buyers** (VIF up to **288.57**), linear spend models achieve **moderate out-of-sample explanatory power** ($R^2 = 0.2730$, consistent with zero-leakage individual retail forecasting across consecutive months):
+### 2.2 Unbiased Spend Regression (All `347,118` October Buyers; `26.30%` Repeat in Nov)
 
-| Model | Best $\alpha$ | Test RMSE | Test $R^2$ | $\sum|\beta_j|$ | Zeroed Features |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| **OLS / RidgeCV / LassoCV (Full $n=73\text{k}$)** | 0.0 / 0.45 / 0.0001 | 1.2389 | **0.2730** | 4.307 | 0 / 16 |
-| **OLS (Small-Segment $n=400$)** | 0.0000 | 1.2641 | 0.2431 | 7.255 | 0 / 16 |
-| **RidgeCV (Small-Segment $n=400$)** | 137.38 | **1.2559** | **0.2530** | **1.289 (-82.2%)** | 0 / 16 |
-| **LassoCV (Small-Segment $n=400$)** | 0.0788 | 1.2595 | 0.2486 | **0.779 (-89.3%)** | **11 / 16** |
+| Model | Best $\alpha$ | Test RMSE (`log1p USD`) | Test MAE (`log1p USD`) | Test MAE (`USD`) | Test $R^2$ (`log1p`) | $\sum|\beta_j|$ |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Baseline (`Train Mean`)** | — | 2.6944 | 2.2769 | \$272.75 | 0.0000 | — |
+| **Baseline (`Train Median = $0`)** | — | 3.1099 | **1.5531** | \$271.03 | -0.3323 | — |
+| **OLS (Full Train `277.7k`)** | — | **2.5139** | 2.0240 | **\$269.30** | **0.1295** | 5.793 |
+| **RidgeCV (Full Train `277.7k`)** | 5.6234 | **2.5139** | 2.0240 | \$269.31 | **0.1295** | 5.752 |
+| **LassoCV (Full Train `277.7k`)** | 0.0001 | 2.5140 | 2.0241 | \$269.36 | 0.1294 | 5.603 |
 
-### 2.3 Live Session Conversion Classification (`table07`–`table08`, `fig05`–`fig06`)
-Trained strictly on pre-purchase October clicks (`80k` train / `20k` val) and evaluated out-of-time on **100k November sessions** (`5.58%` buy):
+*(Under `log1p`, OLS estimates $E[\log(1+y)\mid X]$; back-transforming via $\exp(\hat{y}_{\log})-1$ yields the shifted conditional geometric mean—neither the conditional mean nor exact median under `73.7%` zeros—explaining why raw dollar MAE improves by only `\$1.73` over `Train Median`. Train/test users are 100% disjoint within the single available Oct→Nov period.)*
 
-| Model | Oct-Val ROC | **Nov-Test ROC** | Oct-Val PR | **Nov-Test PR** | **Nov-Test F1** | Precision | Recall |
+### 2.3 Symmetric Early-Session Classification (Oct Train/Val → Nov Out-of-Time Test, `7.11%` Buy)
+
+| Model | Oct-Val ROC | **Nov-Test ROC** | **Nov-Test PR** | **Nov-Test F1** | Precision | Recall | Accuracy |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Random Forest (150 Trees, d=14)** | **0.7887** | **0.9032** | **0.4165** | **0.5037** | **0.5491** | **0.4434** | 0.7210 |
-| **Decision Tree (Entropy, d=6)** | 0.7755 | 0.8948 | 0.3853 | 0.4725 | 0.5275 | 0.3909 | **0.8110** |
-| **Logistic Regression (C=10.0)** | 0.7777 | 0.8887 | 0.3705 | 0.4325 | 0.5218 | 0.3865 | 0.8028 |
+| **Baseline (`DummyClassifier`)** | 0.5000 | 0.5000 | 0.0711 | 0.0000 | 0.0000 | 0.0000 | 0.9289 |
+| **Logistic Regression** | 0.6967 | 0.7102 | 0.2071 | **0.3341** | 0.2767 | 0.4213 | 0.8806 |
+| **Decision Tree (Entropy, `d=8`)** | 0.6909 | 0.7116 | 0.2221 | 0.3332 | **0.2834** | 0.4043 | 0.8849 |
+| **Random Forest (150 Trees, `d=12`)** | **0.7004** | **0.7166** | **0.2378** | 0.3326 | 0.2728 | **0.4261** | 0.8784 |
 
-- **Browse-Only vs. Cart Ablation:** Browse-only features achieve **0.7775 Nov ROC-AUC** (`0.3330` PR-AUC, 6.0× random baseline); adding cart signals lifts Nov PR-AUC by **+51.5%** (`0.5045`).
+*(All `3,821` Oct→Nov boundary-crossing sessions and any session with a purchase at `<= ts3` are excluded so same-second non-purchase ties in `~0.22%` of eligible sessions never affect target definition; early cart within clicks `1..3` raises later-session buy rate from `5.74%` to `38.61%`.)*
 
-### 2.4 Market Basket Association (`table09`, `fig07`)
-Lift-filtered **FP-Growth** (`Lift >= 1.20` on 29,414 multi-category sessions): `cpu → motherboard` (**Lift = 84.93**, Conf `65.3%`), `subwoofer → car audio player` (**Lift = 19.16**, Conf `41.8%`), `hood → hob` (**Lift = 18.58**), `hob → oven` (**Lift = 17.35**, Conf `56.2%`), `ironing_board → iron` (**Lift = 12.60**, Conf `52.4%`).
-
-### 2.5 Customer Segmentation (`table10`, `fig08`)
-- **K-Means ($k=4$, All 697,470 Buyers):** While Silhouette peaks at $k=2$ (`0.239`, coarse two-way split), we select $k=4$ (`Silhouette = 0.193`, SSE elbow) for four commercially distinct personas: `VIP / High-Frequency` (**18.20% buyers → 56.38% GMV = \$284.79M**), `High-Ticket Focused` (`32.90% → 30.11%`), `Mid-Tier Direct` (`18.84% → 9.08%`, purchasing directly in just `4.1` mean views), and `Budget One-Off` (`30.06% → 4.43%`).
-- **DBSCAN ($\varepsilon=0.27$, calibrated at the 94th percentile of 15-NN distances):** Isolates the sparsest **4.00%** outer-tail accounts averaging **\$4,947.53** (**9.0×** the core shopper mean of **\$547.52**).
-
-### 2.6 Multivariate Anomaly Detection (`table11`, `fig09`)
-Parametric **Mahalanobis $D^2$** ($\chi^2_{df=5, 0.99} = 15.09$) and nonparametric **$k$-NN ($k=4$)** agree closely (**Spearman $\rho = 0.762$**) and flag **7 anomalous days**, led by **Nov 18** ($D^2 = 45.01$, post-sale cliff), **Nov 17** ($D^2 = 40.83$, **\$57.77M single-day peak**), **Nov 16** ($D^2 = 35.76$, launch), and **Nov 15** ($D^2 = 34.55$, **#1 in k-NN = 8.47**, **zero-purchase tracking outage**).
+### 2.4 Association Rules, Buyer Clustering & Daily Anomaly Detection
+- **Association (`FP-Growth`, `Lift >= 1.20`):** Scoped strictly to `29,414` multi-category known-taxonomy sessions (**`2.10%`** of all `1,402,758` purchasing sessions): `cpu ↔ motherboard` (`Lift = 84.93`, Conf `65.3%`), `subwoofer ↔ auto.accessories.player` (`Lift = 19.16`), `hood ↔ hob` (`Lift = 18.58`), `hob → oven` (`Lift = 17.35`), `ironing_board → iron` (`Lift = 12.60`).
+- **K-Means (`k=4`, All `697,470` Buyers):** `Silhouette` peaks at `k=2` (`0.257`), while `k=4` (`0.212`, SSE elbow) separates 4 behavioral profiles: `C1: Low Value` (`20.87%` buyers → `2.06%` value), `C2: Mid Value / High Browse` (`27.09%` → `10.28%`, `121.53` mean views), `C3: High Value / Low Browse` (`37.70%` → `30.03%`, `12.73` mean views), and `C4: Very High Value / Repeat` (**`14.35%` → `57.63%` value**, `mean = \$2,909.43`, `freq = 7.74`). 2D PCA (`71.4%` variance) provides visual projection only.
+- **Anomaly Detection (`61` Days):** `Mahalanobis D²` ($\chi^2_{0.99} = 15.09$) and `k-NN (k=4)` correlate strongly (**Spearman $\rho = 0.764$**) and flag **7 days**, led by `2019-11-18` ($D^2 = 45.01$, lag-1 rebound), `2019-11-17` ($D^2 = 40.83$, `\$57.77M` peak), `2019-11-16` ($D^2 = 35.76$), and `2019-11-15` ($D^2 = 34.55$, `#1 in k-NN = 8.474`, `0` logged purchases). Parametric $\chi^2$ thresholds assume multivariate normality and independence of daily diffs; flagged days require engineering verification rather than assuming outage or fraud.
 
 ---
 
-## 3. Validity Safeguards, Business Playbook & References
-
-1. **Five Validity Safeguards (`table12`):** Explicit `'unknown'` encoding (saves \$52.81M); stratified full-month sampling (avoids `-44.3%` slice bias); pre-purchase SQL truncation (zero leakage); ROC-AUC/PR-AUC/F1 under `5.58%` imbalance; `Lift >= 1.20` and `log1p` scaling.
-2. **Action Playbook:** Live Random Forest checkout nudges (`9.0×` precision lift), VIP retention + B2B reseller tier separation, high-lift checkout bundles (up to `84.9×`), catalog metadata enrichment (`\$52.81M`), and automated daily Mahalanobis outage alerts.
-
-### References
-1. Tan, P.-N., Steinbach, M., Karpatne, A., & Kumar, V. (2019). *Introduction to Data Mining* (2nd ed.). Pearson Education.
-2. Kechinov, M. (2019). *eCommerce behavior data from multi-category store* [Dataset]. REES46 / Kaggle.
-3. Han, J., Pei, J., & Yin, Y. (2000). Mining Frequent Patterns without Candidate Generation. *ACM SIGMOD*.
-4. Ester, M., Kriegel, H.-P., Sander, J., & Xu, X. (1996). DBSCAN. *KDD-96*.
-5. Breiman, L. (2001). Random Forests. *Machine Learning*, 45(1), 5–32.
+## 3. Limitations & References
+- **Limitations:** REES46 contains no returns, cancellations, taxes, payment confirmations, or `remove_from_cart` events. Therefore, purchase-event price totals are not confirmed net revenue, sessions do not equal guaranteed single invoices, and statistical anomalies are diagnostic alerts rather than confirmed technical failures or fraud.
+- **References:**
+  1. Tan, P.-N., Steinbach, M., Karpatne, A., & Kumar, V. (2019). *Introduction to Data Mining* (2nd ed.). Pearson Education.
+  2. Kechinov, M. (2019). *eCommerce behavior data from multi-category store* [Dataset]. REES46 / Kaggle.
