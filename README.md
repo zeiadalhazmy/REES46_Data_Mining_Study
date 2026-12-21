@@ -1,76 +1,72 @@
-# REES46 E-Commerce Clickstream Data Mining Study (Oct–Nov 2019)
+# REES46 — E-Commerce Data Mining Study
 
-A simple, reproducible, lab-style data mining study on the **REES46 Multi-Category E-Commerce Behavior Logs** (`2019-Oct.csv` & `2019-Nov.csv`, **109,950,743 events**, ~14.68 GB CSV, 61 days).
+دراسة جامعية لبيانات أحداث متجر إلكتروني في أكتوبر ونوفمبر 2019. [Notebook الدراسة](REES46_Data_Mining_Complete_Study.ipynb) هو المصدر الأساسي، ويحتوي على خطوات مباشرة وخلايا مستقلة وتعليقات عربية.
 
-The entire workflow runs sequentially inside a single self-contained Jupyter Notebook ([`REES46_Data_Mining_Complete_Study.ipynb`](./REES46_Data_Mining_Complete_Study.ipynb)) with **41 short, single-purpose code cells**, zero external ETL scripts, zero data leakage, and zero selection bias.
+**حالة هذه النسخة:** مرشح جديد للمراجعة، لا نتائج فعلية معتمدة بعد. تم التحقق من البنية ومن تنفيذ الخلايا على بيانات اختبار مصطنعة منفصلة، بينما يتطلب تقييم الدراسة الحقيقي ملفي CSV الأصليين. لا تعرض هذه النسخة نتائج النسخ السابقة أو نتائج الاختبار المصطنعة على أنها نتائج المتجر. النسخة السابقة محفوظة في فرع `review-audit` عند `6f076f2` وفي سجل Git؛ مجلد `archive/` تاريخي.
 
----
+## هدف الدراسة
 
-## Research Team
+- فهم أنواع البيانات ومشكلات الجودة والسلوك عبر الزمن.
+- تقدير عدد أحداث الشراء في الساعة التالية، ومقارنته بتوقعات بسيطة.
+- تصنيف المستخدمين النشطين حسب تسجيل شراء في الأسبوع التالي.
+- اكتشاف القواعد الثنائية بين فئات الشراء، وتقسيم المشترين وترتيب الأيام غير المعتادة.
 
-| # | Author |
-| :-: | :--- |
-| 1 | **Zeiad Ali Aiedh Merei** |
-| 2 | **Ayman Redwan Almtrei** |
-| 3 | **Mohammed Rashad Abas** |
-| 4 | **Azan Sami Haider** |
-| 5 | **Mohammed Abdulnoor Almekhlafi** |
-| 6 | **Mohammed Hamod Zabara** |
-| 7 | **Akram Alnowirah** |
+## مراحل التنفيذ ومطابقة المقرر
 
----
+| المرحلة | المرجعية | التطبيق المختار |
+|---|---|---|
+| P00–P01 | محاضرتا Chapter 1 وChapter 2؛ اللاب 1 | تعريف الهدف والأعمدة ووحدة التحليل وقراءة الملفين |
+| P02 | اللاب 2 | Pandas وNumPy، الفلترة والتعداد والإحصاءات |
+| P03 | اللاب 3 ونسخته العربية | التوزيعات والإحصاءات والرسوم والارتباط |
+| P04 | اللاب 4؛ Tan الفصل 2؛ Han الفصل 2 | فحص المفقودات والتكرار والقيم الشاذة، قرارات التنظيف، المعاينة والتجميع |
+| P05 | اللاب 5 | Linear Regression بخصائص سابقة زمنيًا، توقعات مرجعية، اختبار نوفمبر |
+| P06 | اللاب 6؛ Tan الفصل 3؛ Han الفصل 6 | Decision Tree، عمق وعتبة من التحقق، اختبار زمني نهائي |
+| P07 | Tan الفصل 4؛ Han الفصل 4 | مبدأ Apriori حتى الأزواج، Support / Confidence / Lift. لا يوجد لاب 7 في المستودع المرجعي الذي فُحص |
+| P08 | اللاب 8؛ Tan الفصل 5؛ Han الفصل 8 | K-Means، توحيد المقاييس، SSE وSilhouette، ملفات خصائص المجموعات |
+| P09 | اللاب 9؛ Tan الفصل 9؛ Han الفصل 11 | k-NN Distance على تغيرات المؤشرات اليومية |
+| P10 | التحقق والتفسير | نتائج محسوبة من التنفيذ الحالي وقيد اعتماد النتائج على الأصل |
 
-## Summary of Verified Results
+المراجع: [اللابات العملية](https://github.com/GhamdanDev/data-mining/tree/main/tutorials)، Tan et al., *Introduction to Data Mining* (2nd ed., 2019)، Han, Pei & Tong, *Data Mining: Concepts and Techniques* (4th ed.). تمت مطابقة ملفات اللابات المتاحة وأبواب الكتابين ذات الصلة؛ ليست كل تقنية في المرجع إلزامية. لا تُستخدم PCA أو DBSCAN أو الخوارزميات المكررة لمجرد ورودها. تقارن جدوى Ridge/Lasso أو أي نموذج إضافي فقط إذا بررت نتائج البيانات ذلك.
 
-| Section | Unit of Analysis | Methods Applied | Key Verified Result |
-| :--- | :--- | :--- | :--- |
-| **1–3. Reading, Tabular Ops & EDA** | Event / Category / Buyer | DuckDB Parquet cache (`oct.parquet`, `nov.parquet`), `200k` reservoir sample, `describe`, `hist`, `boxplot`, `corr` | `42.45M` Oct & `67.50M` Nov events (`23.02M` sessions); `electronics.smartphone` leads recorded purchase-event value (`$334.87M`). |
-| **4. Data Quality & Preprocessing** | Event / Buyer / Time Period | `'unknown'` missing encoding, price-only `price > 0`, Z-score vs `log1p`, Hourly/Daily/Weekly aggregation, Sampling check | Retains `$52.81M` (`10.45%`) purchase-event value in missing `category_code`; preserves all `256,761` `price <= 0` view/cart events for behavioral counts; `log1p` cuts buyer skew `33.98 → 0.13`; weekly aggregation cuts CV `-72.5%` (`1.327 → 0.365`); first-100k slice underestimates Oct cart rate (`1.21%` vs `2.18%`). |
-| **5. Regression** | Customer (All `347,118` Oct buyers) | `DummyRegressor` (`mean` & `median`), `OLS`, `VIF`, `RidgeCV`, `LassoCV` | Unbiased forecast (including `73.7%` with `$0` in Nov): `OLS/RidgeCV/LassoCV` reach **`RMSE(log1p) = 2.5139`**, **`R²(log1p) = 0.1295`** vs. `Train Mean` (`2.6944`, `0.0000`) & `Train Median` (`3.1099`, `-0.3323`); back-transformed **`MAE(USD)`** improves by only `$1.73` (`0.64%`) over `Train Median` (`$271.03 → $269.30`). Under `VIF = 346.98`, linear models converge on `277.7k` rows. |
-| **6. Classification** | Session (First 3 non-purchase events; boundary & `<= ts3` purchases excluded) | `crosstab`, `DummyClassifier`, `LogisticRegression`, `DecisionTree`, `RandomForest` (Oct → Nov) | Symmetric window (`7.11%` Nov buy rate): **`Random Forest`** leads ranking (**`Nov ROC-AUC = 0.7166`**, **`PR-AUC = 0.2378`** = `3.34×` baseline `0.0711`, `F1 = 0.3326`), with `Decision Tree (d=8)` (`0.7116`, `F1 = 0.3332`) and `Logistic Regression` (`0.7102`, `F1 = 0.3341`) close. Early cart lifts buy rate `5.74% → 38.61%`. |
-| **7. Association Analysis** | Multi-Category Purchase Session (`29,414` = `2.10%` of `1.40M` buy sessions) | `FP-Growth` (`Lift >= 1.20`) | Applies only to multi-category known-taxonomy sessions: `cpu ↔ motherboard` (**Lift `84.93`**, Conf `65.3%`), `subwoofer ↔ auto.accessories.player` (**Lift `19.16`**), `hood / hob / oven` (**Lift `17.35–18.58`**). |
-| **8. Cluster Analysis** | Customer (`697,470` buyers) | `StandardScaler` + `K-Means` (`k=4`, Elbow) + 2D `PCA` (visual only) | `C4: Very High Value / Repeat` (`14.35%` of buyers, `mean freq = 7.74`) represents **`57.63%`** of recorded purchase-event value; `C2` (`121.53` views) vs `C3` (`12.73` views) separate browsing intensity; 2D PCA retains `71.4%` variance for plotting only. |
-| **9. Anomaly Detection** | Day (`61` days) | `Mahalanobis D²` ($\chi^2_{0.99}$) + `k-NN` (`k=4`) on daily `log1p` diffs | **Spearman $\rho = 0.764$**; flags **`7`** days above `15.09`, led by `Nov 15–18` (`2019-11-15`: `0` logged purchases despite `5.74M` views & `483K` carts; `2019-11-17`: `$57.77M` peak; `Nov 18`: lag-1 post-peak drop) for engineering verification. |
+## Dataset والتشغيل
 
----
+المصدر: [REES46 / Kaggle](https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store).
 
-## Visual Outputs
-
-![Classification Curves](outputs/figures/fig05_classification_curves.png)
-
-![K-Means Clusters and 2D PCA](outputs/figures/fig06_kmeans_clusters.png)
-
-![Daily Multivariate Anomalies](outputs/figures/fig07_daily_anomalies.png)
-
----
-
-## Repository Structure
+ضع الملفين الأصليين دون تعديل في:
 
 ```text
-REES46_Data_Mining_Study/
-├── REES46_Data_Mining_Complete_Study.ipynb   # Primary self-contained notebook (41 code cells)
-├── archive/                                  # Preserved copy of the previous notebook version
-├── paper/                                    # Concise aligned English report & Arabic study guide
-├── outputs/figures/                          # 7 figures generated directly by the notebook
-├── data_raw/                                 # Place untouched 2019-Oct.csv & 2019-Nov.csv here
-├── requirements.txt
-└── README.md
+data_raw/2019-Oct.csv
+data_raw/2019-Nov.csv
 ```
 
-## How to Run
+من جذر المشروع على Windows:
 
 ```powershell
-# 1. Place untouched 2019-Oct.csv and 2019-Nov.csv in data_raw/
-# 2. Install dependencies
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-
-# 3. Open and run REES46_Data_Mining_Complete_Study.ipynb from top to bottom
+jupyter notebook
 ```
 
-> **Note:** On the first run, Section 1 creates compact ZSTD Parquet copies (`data_processed/oct.parquet` and `nov.parquet`) directly from `data_raw/` (~82s once); subsequent runs reuse them automatically (~3.3 min full execution).
+افتح Notebook ونفّذ **Restart Kernel and Run All Cells**. للتنفيذ غير التفاعلي:
 
-## References
-1. Tan, P.-N., Steinbach, M., Karpatne, A., & Kumar, V. (2019). *Introduction to Data Mining* (2nd ed.). Pearson Education.
-2. Kechinov, M. (2019). *eCommerce behavior data from multi-category store* [Dataset]. REES46 / [Kaggle](https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store).
+```powershell
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 REES46_Data_Mining_Complete_Study.ipynb
+```
+
+يحتاج التشغيل إلى مساحة إضافية للنسخة المشتقة `data_processed/academic_events.parquet`؛ يُعاد بناؤها من الملفين في كل تشغيل كامل لتجنب البيانات القديمة. تُعرض النتائج والرسومات داخل Notebook. لا ترفع CSV أو Parquet إلى GitHub.
+
+## التحقق قبل اعتماد البيانات الفعلية
+
+- 79 خلية كود، طول الخلية الوسيط 5 أسطر والأطول 14 سطرًا.
+- تحقق مخطط Notebook باستخدام nbformat، ونُفذت الخلايا بالتسلسل مرتين في Python وIPython على بيانات اختبار مستقلة (117,651 حدثًا مصطنعًا).
+- اختُبرت حدود الساعة وتاريخ الهدف الأسبوعي، والتعامل مع الساعة الغائبة، ومقام دعم قواعد الارتباط واتجاهها، وتغطية المجموعات، وحُفظت بصمات ملفي الاختبار الخام دون تغيير.
+- لم يُنفذ اختبار Jupyter منفصل في البيئة البعيدة بسبب قيود اتصال النواة، ولم تتوفر بيانات المتجر الأصلية فيها. التنفيذ الفعلي المحلي والتحقق من أرقام الدراسة هما شرط الاعتماد.
+
+## حدود التفسير
+
+- عينة أحداث الاستكشاف منفصلة عن النماذج. الانحدار والتجمعات والشذوذ من تجميع كامل البيانات؛ التصنيف يستخدم عينة ثابتة 5% من المستخدمين مع كامل أحداث كل مستخدم مختار.
+- اختبار الانحدار خارج الزمن ويستخدم الماضي المتاح ساعة بساعة. اختبار التصنيف خارج الزمن ومحدد مسبقًا؛ لا يُضبط النموذج على الاختبار.
+- مقام دعم الارتباط هو جميع جلسات الشراء ذات فئة معروفة بما فيها الأحادية، لا الجلسات متعددة الفئات فقط.
+- عدد أحداث الشراء لا يعني عدد الفواتير؛ مجموع الأسعار المسجلة لا يساوي إيرادًا مؤكدًا؛ الشذوذ لا يثبت عطلًا.
+- لا اعتماد نهائي قبل تشغيل البيانات الفعلية ومراجعة النتائج. راجع [الدليل العربي](paper/Complete_Beginner_Guide_AR.md) و[مسودة الدراسة](paper/REES46_Research_Paper.md).
